@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Temujanji Radiologi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Sistem Temujanji Radiologi</h1>
+      <p>Aliran kerja: Login → Carian Pesakit → Waiting List → Kelulusan Pakar → Kalendar Slot.</p>
+    </header>
+
+    <main>
+      <nav class="steps" aria-label="Langkah proses">
+        <button class="step-btn active" data-step="1">1. Login</button>
+        <button class="step-btn" data-step="2">2. Carian Pesakit</button>
+        <button class="step-btn" data-step="3">3. Waiting List</button>
+        <button class="step-btn" data-step="4">4. Kelulusan Pakar</button>
+        <button class="step-btn" data-step="5">5. Kalendar</button>
+      </nav>
+
+      <section class="card step active" id="step-1">
+        <h2>Page 1: Log Masuk</h2>
+        <form id="loginForm">
+          <label>
+            ID Staf
+            <input type="text" id="staffId" placeholder="cth: RAD001" required />
+          </label>
+          <label>
+            Kata Laluan
+            <input type="password" id="password" placeholder="••••••••" required />
+          </label>
+          <button type="submit">Log Masuk</button>
+        </form>
+      </section>
+
+      <section class="card step" id="step-2">
+        <h2>Page 2: Carian Pesakit</h2>
+        <p>Semak sama ada pesakit pernah membuat temujanji sebelum ini.</p>
+        <div class="inline">
+          <input type="text" id="patientSearch" placeholder="Masukkan nama pesakit" />
+          <button id="searchBtn">Cari</button>
+        </div>
+        <div id="searchResult" class="result"></div>
+        <button class="next-btn" data-next="3">Teruskan ke Waiting List</button>
+      </section>
+
+      <section class="card step" id="step-3">
+        <h2>Page 3: Tambah Waiting List</h2>
+        <form id="waitingForm">
+          <label>
+            Nama Pesakit
+            <input type="text" id="wlName" required />
+          </label>
+          <label>
+            Nombor MRN
+            <input type="text" id="wlMrn" required />
+          </label>
+          <label>
+            Borang temujanji telah dikutip semula jabatan penghantar?
+            <select id="formCollected" required>
+              <option value="">-- Pilih status --</option>
+              <option value="Ya">Ya</option>
+              <option value="Belum">Belum</option>
+            </select>
+          </label>
+          <button type="submit">Tambah ke Waiting List</button>
+        </form>
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>MRN</th>
+              <th>Status Borang</th>
+              <th>Status Pakar</th>
+            </tr>
+          </thead>
+          <tbody id="waitingBody"></tbody>
+        </table>
+        <button class="next-btn" data-next="4">Semak Kelulusan Pakar</button>
+      </section>
+
+      <section class="card step" id="step-4">
+        <h2>Kelulusan Pakar</h2>
+        <p>Pakar radiologi luluskan permohonan sebelum penjadualan.</p>
+        <div id="approvalList"></div>
+        <button class="next-btn" data-next="5">Buka Kalendar Slot</button>
+      </section>
+
+      <section class="card step" id="step-5">
+        <h2>Page Akhir: Pilih Modaliti & Slot Kalendar</h2>
+        <form id="calendarForm">
+          <label>
+            Pesakit
+            <select id="approvedPatient" required></select>
+          </label>
+          <label>
+            Modaliti
+            <select id="modality" required>
+              <option value="">-- Pilih modaliti --</option>
+              <option>CT Scan</option>
+              <option>MRI</option>
+              <option>Ultrasound</option>
+              <option>X-Ray</option>
+            </select>
+          </label>
+          <label>
+            Slot Temujanji Tersedia
+            <select id="availableSlot" required>
+              <option value="">-- Pilih slot --</option>
+              <option>Isnin 09:00</option>
+              <option>Isnin 14:00</option>
+              <option>Selasa 10:30</option>
+              <option>Rabu 15:30</option>
+            </select>
+          </label>
+          <button type="submit">Sahkan Temujanji</button>
+        </form>
+        <div id="confirmation" class="result"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
